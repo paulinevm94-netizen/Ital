@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ital Financial Solutions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy:      #0B1F3A;
+    --navy-deep: #071628;
+    --gold:      #C9A84C;
+    --gold-light:#E8C97A;
+    --cream:     #FAF7F2;
+    --cream-warm:#F0EBE0;
+    --text:      #2D3748;
+    --border:    rgba(201,168,76,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    height: 72px;
+    background: rgba(250,247,242,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cream); background: var(--navy);
+    padding: 12px 24px; text-decoration: none; font-weight: 600;
+    border: 1px solid var(--navy); transition: all 0.3s; white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    height: 100vh;
+    padding-top: 72px;
+  }
+
+  .hero-left {
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-left-dataline {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .data-path {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: drawLine 3.5s ease forwards 0.8s;
+  }
+  .data-path-2 {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation: drawLine 3.5s ease forwards 1.2s;
+  }
+  @keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    z-index: 10;
+  }
+
+  .corner-accent {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: rgba(201,168,76,0.25);
+    border-style: solid;
+    z-index: 4;
+  }
+  .corner-accent.tl { top: 24px; left: 24px; border-width: 1px 0 0 1px; }
+  .corner-accent.tr { top: 24px; right: 24px; border-width: 1px 1px 0 0; }
+  .corner-accent.bl { bottom: 24px; left: 24px; border-width: 0 0 1px 1px; }
+  .corner-accent.br { bottom: 24px; right: 24px; border-width: 0 1px 1px 0; }
+
+  .ifs-mark {
+    position: relative;
+    z-index: 5;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 18px;
+  }
+  .ifs-mark img {
+    width: 220px;
+    height: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 72px 0 64px;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 20px;
+  }
+  .hero-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px; font-weight: 600; line-height: 1.05; color: var(--navy);
+  }
+  .hero-heading .gold { color: var(--gold); display: block; }
+  .hero-tagline {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text); margin-top: 16px; margin-bottom: 24px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border);
+  }
+  .hero-desc {
+    font-size: 15px; color: var(--text); line-height: 1.9;
+    max-width: 480px; margin-bottom: 40px;
+  }
+  .hero-ctas { display: flex; gap: 16px; }
+  .btn-primary {
+    display: inline-block; background: var(--navy); color: var(--cream);
+    font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 32px; text-decoration: none; border: 1px solid var(--navy);
+    transition: all 0.3s; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .btn-outline {
+    display: inline-block; background: transparent; color: var(--navy);
+    font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 15px 32px; border: 1.5px solid var(--navy); text-decoration: none;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--cream); }
+
+  /* MISSION */
+  .mission-strip {
+    background: var(--navy-deep);
+    padding: 80px 60px;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  .mission-inner {
+    max-width: 860px; margin: 0 auto; text-align: center;
+  }
+  .mission-eyebrow {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 24px;
+  }
+  .mission-statement {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400; color: var(--cream);
+    line-height: 1.85; font-style: italic;
+  }
+  .mission-statement strong {
+    color: var(--gold); font-style: normal; font-weight: 600;
+  }
+
+  /* WHO WE SERVE */
+  .who-section {
+    padding: 100px 60px;
+    background: var(--cream-warm);
+  }
+  .who-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .who-left .section-eyebrow { text-align: left; margin-bottom: 12px; }
+  .who-left .section-title { text-align: left; margin-bottom: 20px; }
+  .who-left p { font-size: 15px; color: var(--text); line-height: 1.9; }
+  .who-right { padding-top: 8px; }
+  .who-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+  .who-item:last-child { border-bottom: none; }
+  .who-check {
+    width: 20px; height: 20px; flex-shrink: 0;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .who-check svg { width: 11px; height: 11px; stroke: var(--navy); fill: none; stroke-width: 2.5; }
+  .who-item p { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+  /* QUOTES */
+  .quotes-section { padding: 100px 60px; background: var(--cream); }
+  .section-eyebrow {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 12px; text-align: center;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 600; color: var(--navy);
+    text-align: center; margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 14px; color: var(--text); text-align: center;
+    max-width: 560px; margin: 0 auto 56px; line-height: 1.8;
+  }
+  .carousel-wrap { position: relative; max-width: 860px; margin: 0 auto; overflow: hidden; }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .quote-card {
+    min-width: 100%; padding: 60px 72px;
+    background: var(--navy); position: relative;
+    border-top: 3px solid var(--gold);
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; color: var(--gold); opacity: 0.6;
+    line-height: 0.6; position: absolute; top: 40px; left: 48px;
+    font-weight: 700;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--cream); line-height: 1.8;
+    font-style: italic; position: relative; z-index: 1; margin-bottom: 32px;
+  }
+  .quote-attr {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .carousel-controls {
+    display: flex; justify-content: center; align-items: center;
+    gap: 16px; margin-top: 32px;
+  }
+  .carousel-btn {
+    width: 40px; height: 40px; background: transparent;
+    border: 1px solid var(--border); color: var(--navy);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; font-size: 16px;
+  }
+  .carousel-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .carousel-dots { display: flex; gap: 8px; }
+  .dot {
+    width: 6px; height: 6px; background: var(--border);
+    border-radius: 50%; cursor: pointer; transition: all 0.3s;
+  }
+  .dot.active { background: var(--gold); }
+
+  /* SERVICES */
+  .services-section { padding: 100px 60px; background: var(--navy); }
+  .services-section .section-eyebrow { color: var(--gold-light); }
+  .services-section .section-title { color: var(--cream); }
+  .services-section .section-sub { color: rgba(250,247,242,0.6); }
+  .services-note {
+    font-size: 11px; color: rgba(250,247,242,0.4); text-align: center;
+    letter-spacing: 1px; margin-top: -40px; margin-bottom: 56px; font-style: italic;
+  }
+  .services-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 48px 36px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0);
+    transition: transform 0.3s; transform-origin: left;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: rgba(201,168,76,0.06); }
+  .service-icon {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .service-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; color: var(--cream);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .service-desc { font-size: 13px; color: rgba(250,247,242,0.6); line-height: 1.8; }
+
+  /* FOUNDER */
+  .founder-section { padding: 100px 60px; background: var(--cream-warm); }
+  .founder-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: start;
+  }
+  .founder-photo-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .founder-photo {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top;
+    display: block;
+  }
+  .founder-name-block {
+    width: 100%;
+    background: var(--navy);
+    padding: 24px 28px;
+  }
+  .founder-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600; color: var(--cream); line-height: 1.1;
+  }
+  .founder-title {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-top: 6px; font-weight: 500;
+  }
+
+  .founder-bio-col { padding-top: 8px; }
+  .founder-bio-col .section-eyebrow { text-align: left; margin-bottom: 12px; }
+  .founder-bio-col .section-title { text-align: left; font-size: 36px; margin-bottom: 28px; }
+  .founder-bio-col p {
+    font-size: 15px; color: var(--text); line-height: 1.95;
+    margin-bottom: 20px;
+  }
+  .founder-bio-col p:last-child { margin-bottom: 0; }
+
+  /* CAREER FOOTPRINT BANNER */
+  .career-banner {
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 40px 60px;
+  }
+  .career-banner-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; gap: 60px;
+  }
+  .career-banner-label {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .career-divider {
+    width: 1px; height: 40px; background: rgba(201,168,76,0.3); flex-shrink: 0;
+  }
+  .career-logos {
+    display: flex; align-items: center; gap: 48px; flex-wrap: wrap;
+  }
+  .career-logo-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; font-weight: 600; color: rgba(250,247,242,0.5);
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s; white-space: nowrap;
+  }
+  .career-logo-item:hover { color: var(--gold); }
+
+  /* BOOKING */
+  .booking-section { padding: 100px 60px; background: var(--cream); }
+  .booking-inner { max-width: 720px; margin: 0 auto; }
+  .booking-inner .section-eyebrow { margin-bottom: 12px; }
+  .booking-inner .section-title { margin-bottom: 8px; }
+  .booking-inner .section-sub { margin-bottom: 48px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--navy); font-weight: 600;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 14px 16px;
+    border: 1px solid rgba(11,31,58,0.15);
+    background: var(--cream-warm);
+    font-size: 13px; color: var(--text);
+    font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-full { grid-column: 1 / -1; }
+  .form-submit { margin-top: 32px; text-align: center; }
+  .form-submit button {
+    background: var(--navy); color: var(--cream);
+    font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    padding: 18px 48px; border: 1px solid var(--navy); cursor: pointer;
+    transition: all 0.3s; font-family: 'Inter', sans-serif;
+  }
+  .form-submit button:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .form-note {
+    font-size: 10px; color: rgba(11,31,58,0.4); margin-top: 16px;
+    letter-spacing: 0.5px; text-align: center;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none; text-align: center; padding: 60px 40px;
+    background: var(--navy); border-top: 3px solid var(--gold);
+  }
+  .success-screen.active { display: block; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 600; color: var(--cream); margin-bottom: 16px;
+  }
+  .success-body { font-size: 14px; color: rgba(250,247,242,0.7); line-height: 1.8; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-deep);
+    padding: 32px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-brand {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(250,247,242,0.4); font-weight: 500;
+  }
+  .footer-tag {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); opacity: 0.6;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(7,22,40,0.88); z-index: 1000;
+    justify-content: center; align-items: center; padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--cream); width: 100%; max-width: 560px;
+    max-height: 90vh; overflow-y: auto; position: relative;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+  .modal-header {
+    background: var(--navy); padding: 28px 36px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 600; color: var(--cream); line-height: 1.1;
+  }
+  .modal-header p {
+    font-size: 9px; letter-spacing: 2px; color: var(--gold);
+    margin-top: 6px; text-transform: uppercase;
+  }
+  .modal-close {
+    background: none; border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream); width: 32px; height: 32px; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-left: 16px; transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .modal-body { padding: 36px; }
+  .modal-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .modal-form-row.single { grid-template-columns: 1fr; }
+  .modal-form-group { display: flex; flex-direction: column; gap: 6px; }
+  .modal-form-group label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--navy); font-weight: 600;
+  }
+  .modal-form-group input,
+  .modal-form-group select,
+  .modal-form-group textarea {
+    padding: 11px 14px; border: 1px solid rgba(11,31,58,0.15);
+    background: var(--cream-warm); font-size: 13px; color: var(--text);
+    font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;
+  }
+  .modal-form-group input:focus,
+  .modal-form-group select:focus,
+  .modal-form-group textarea:focus { border-color: var(--gold); }
+  .modal-form-group textarea { resize: vertical; min-height: 80px; }
+  .modal-section-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin: 24px 0 16px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .modal-submit {
+    margin-top: 28px; text-align: center;
+  }
+  .modal-submit button {
+    background: var(--navy); color: var(--cream);
+    font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 40px; border: 1px solid var(--navy); cursor: pointer;
+    transition: all 0.3s; font-family: 'Inter', sans-serif; width: 100%;
+  }
+  .modal-submit button:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .modal-note {
+    font-size: 10px; color: rgba(11,31,58,0.4); margin-top: 12px;
+    text-align: center; letter-spacing: 0.5px;
+  }
+  .modal-success {
+    display: none; text-align: center; padding: 48px 36px;
+    background: var(--navy);
+  }
+  .modal-success.active { display: block; }
+  .modal-success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; color: var(--cream); margin-bottom: 16px;
+  }
+  .modal-success-body {
+    font-size: 13px; color: rgba(250,247,242,0.7); line-height: 1.9; margin-bottom: 28px;
+  }
+  .modal-success-close {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 12px 28px; cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: all 0.3s; font-weight: 600;
+  }
+  .modal-success-close:hover { background: var(--gold); color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="https://i.imgur.com/your-logo.png" alt="Ital Financial Solutions"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
+    <span style="display:none; font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; letter-spacing:3px; color:var(--navy); text-transform:uppercase;">ITAL <span style="font-weight:300;">FINANCIAL SOLUTIONS</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="openModal(); return false;">Schedule a Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <svg class="hero-left-grid" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="600" fill="url(#grid)"/>
+      <line x1="200" y1="0" x2="200" y2="600" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
+      <line x1="0" y1="300" x2="400" y2="300" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
+    </svg>
+    <svg class="hero-left-dataline" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+      <polyline class="data-path" points="40,520 100,460 160,400 220,320 280,260 340,180 380,120"
+        fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <polyline class="data-path-2" points="40,540 100,500 160,460 220,400 280,360 340,300 380,260"
+        fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+      <circle cx="340" cy="180" r="3" fill="var(--gold)" opacity="0.4"/>
+      <circle cx="280" cy="260" r="2.5" fill="var(--gold)" opacity="0.3"/>
+      <circle cx="220" cy="320" r="2" fill="var(--gold)" opacity="0.25"/>
+    </svg>
+    <div class="corner-accent tl"></div>
+    <div class="corner-accent tr"></div>
+    <div class="corner-accent bl"></div>
+    <div class="corner-accent br"></div>
+    <div class="ifs-mark">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+        <path d="M30 4L8 16V32C8 43.5 17.5 54.2 30 57C42.5 54.2 52 43.5 52 32V16L30 4Z"
+          stroke="rgba(201,168,76,0.6)" stroke-width="1" fill="none"/>
+        <path d="M30 12L16 20V32C16 39.5 22.5 46.5 30 49C37.5 46.5 44 39.5 44 32V20L30 12Z"
+          stroke="rgba(201,168,76,0.3)" stroke-width="0.5" fill="none"/>
+        <text x="30" y="36" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+          font-size="13" font-weight="600" fill="rgba(201,168,76,0.8)" letter-spacing="2">IFS</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="hero-eyebrow">Ital Financial Solutions</p>
+    <h1 class="hero-heading">
+      Financial Strategy
+      <span class="gold">for Businesses Ready</span>
+      for Their Next Level.
+    </h1>
+    <p class="hero-tagline">Strategy. Clarity. Results.</p>
+    <p class="hero-desc">
+      Ital Financial Solutions brings institutional-grade financial expertise directly to businesses that are ready to grow with intention. We translate complex financial data into clear strategy, giving your business the same caliber of guidance that powers Fortune 500 decisions.
+    </p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">Schedule a Consultation</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission-strip">
+  <div class="mission-inner">
+    <p class="mission-eyebrow">Our Mission</p>
+    <p class="mission-statement">
+      Ital Financial Solutions exists for businesses that have <strong>outgrown instinct-led financial management</strong> but are not yet supported by an internal finance department. We bring the discipline, analysis, and strategic perspective used in large enterprises directly to growth-minded owners — helping them build stronger financial systems, make better decisions, and prepare their businesses for <strong>sustainable growth, capital, and long-term value creation.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="who-section">
+  <div class="who-inner">
+    <div class="who-left">
+      <p class="section-eyebrow">Who We Serve</p>
+      <h2 class="section-title">Built for Businesses in Transition</h2>
+      <p>Ital Financial Solutions works with established owners whose businesses are growing, becoming more complex, or preparing for a significant next step.</p>
+    </div>
+    <div class="who-right">
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>Your revenue is growing, but cash flow remains unpredictable.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>You receive financial statements but lack meaningful decision support.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>You are preparing to pursue financing, investors, or expansion.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>You have outgrown basic bookkeeping but are not ready for a full-time CFO.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>You need to understand which clients, services, or products are truly profitable.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>Your business depends too heavily on instinct rather than financial visibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes-section">
+  <p class="section-eyebrow">The Reality</p>
+  <h2 class="section-title">What Business Owners Are Saying</h2>
+  <p class="section-sub">The financial gap is real. These are the voices behind the data.</p>
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">I was making more money than ever and somehow always broke. Nobody warned me that growth without financial infrastructure is just a faster way to run out of cash.</p>
+        <p class="quote-attr">Founder, E-Commerce Brand — Atlanta, GA</p>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">I had a bookkeeper. I had an accountant. What I didn't have was someone who could actually tell me where my business was going and what decisions to make. That's a completely different thing.</p>
+        <p class="quote-attr">Owner, Professional Services Firm — Charlotte, NC</p>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">The bank kept saying I didn't qualify. Nobody helped me understand what they were actually looking at — or how to fix it. I just kept getting denied.</p>
+        <p class="quote-attr">CEO, Construction Company — Dallas, TX</p>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">I was running a real business — real clients, real revenue — and making financial decisions based on my gut because I had no other tools. That's not a strategy. That's a risk I didn't even know I was taking.</p>
+        <p class="quote-attr">Principal, Marketing Agency — New York, NY</p>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">When things got uncertain, I realized I had no financial cushion, no forecast, and no clear picture of where I actually stood. I was navigating through fog.</p>
+        <p class="quote-attr">Owner, Healthcare Practice — Washington, DC</p>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">I didn't know what my business was actually worth. I had built something real, something I was proud of — and I had no framework to protect it or prepare it for what came next.</p>
+        <p class="quote-attr">Founder, Consumer Goods Company — Miami, FL</p>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Every time the market shifted I was reacting, not preparing. I needed someone who understood the financial side deeply enough to help me lead through it — not just survive it.</p>
+        <p class="quote-attr">Managing Director, Logistics Firm — Chicago, IL</p>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="prevSlide()">&#8592;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-btn" onclick="nextSlide()">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <p class="section-eyebrow">Advisory Services</p>
+  <h2 class="section-title" style="color:var(--cream);">What We Offer</h2>
+  <p class="section-sub">The following represents a selection of our advisory offerings.</p>
+  <p class="services-note">Our engagements are tailored to the specific needs of each client.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+      </div>
+      <p class="service-name">Financial Leadership Advisory</p>
+      <p class="service-desc">We provide embedded financial leadership for businesses that need more than bookkeeping but are not yet ready for a full-time finance executive. We help ownership interpret performance, evaluate decisions, manage financial complexity, and operate with greater discipline.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <p class="service-name">Cash Flow and Revenue Planning</p>
+      <p class="service-desc">We build the systems and forecasts that give you forward visibility into your cash position — so you can plan with confidence, anticipate shortfalls before they happen, and make resource decisions grounded in real data.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <p class="service-name">Financial Statements and Reporting</p>
+      <p class="service-desc">We translate your financial statements into decision-ready intelligence — giving you a clear, accurate picture of where your business stands and what the numbers are actually telling you.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <p class="service-name">Profitability and Cost Strategy</p>
+      <p class="service-desc">We identify where your business is actually making money and where it is not — examining margins, cost structures, and operational efficiency to give you the clarity needed to protect and grow your bottom line.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <p class="service-name">Capital Access Preparation</p>
+      <p class="service-desc">We prepare your business to compete for capital — whether through lenders, investors, or strategic partners — by ensuring your financials tell a clear, credible, and compelling story.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <p class="service-name">Growth and Market Strategy</p>
+      <p class="service-desc">We provide the financial analysis and strategic framework to support your next move — whether entering a new market, launching a new offering, or building the infrastructure required to scale sustainably.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder-section" id="about">
+  <div class="founder-inner">
+    <div class="founder-photo-col">
+      <img src="https://i.imgur.com/PYKZAH7.jpeg" alt="Pauline Miller" class="founder-photo"/>
+      <div class="founder-name-block">
+        <p class="founder-name">Pauline Miller</p>
+        <p class="founder-title">Founder and Principal Financial Strategist</p>
+      </div>
+    </div>
+    <div class="founder-bio-col">
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-title">The Founder</h2>
+      <p>Pauline Miller founded Ital Financial Solutions to close a persistent gap in the market: established businesses often outgrow basic bookkeeping long before they are prepared to hire a full internal finance team.</p>
+      <p>With more than eight years of experience spanning enterprise financial planning and analysis, SEC regulatory operations, investment analysis, and strategic consulting, Pauline brings the financial discipline of complex organizations into the realities of owner-led businesses. Her experience includes forecasting and capital investment planning at Duke Energy, leading regulatory filing engagements for Fortune 500 companies at Donnelley Financial Solutions, and delivering investment and strategic analysis through CPM Global. She holds an MBA from UNC Kenan-Flagler Business School, where she was named a Charlotte Merit Fellow — a distinction reserved for candidates who demonstrate exceptional leadership and professional impact in the Charlotte business community — and a BBA in Finance from Touro University.</p>
+      <p>Pauline founded Ital Financial Solutions with a clear conviction: that the quality of financial guidance a business receives should not be determined by its size. She believes that structure, precision, and strategic clarity are not privileges reserved for large enterprises. They are the foundation every serious business deserves.</p>
+    </div>
+  </div>
+
+  <!-- CAREER FOOTPRINT BANNER -->
+  <div class="career-banner">
+    <div class="career-banner-inner">
+      <p class="career-banner-label">Career Footprint</p>
+      <div class="career-divider"></div>
+      <div class="career-logos">
+        <span class="career-logo-item">Duke Energy</span>
+        <span class="career-logo-item">Donnelley Financial Solutions</span>
+        <span class="career-logo-item">Eastman Chemical</span>
+        <span class="career-logo-item">CPM Global</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="contact">
+  <div class="booking-inner">
+    <p class="section-eyebrow">Get Started</p>
+    <h2 class="section-title">Schedule a Consultation</h2>
+    <p class="section-sub">Tell us about your business and we will be in touch within 48 hours.</p>
+
+    <div id="bookingForm">
+      <form action="https://formspree.io/f/maqgkeyk" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" name="business_name" required/>
+          </div>
+          <div class="form-group">
+            <label>Industry</label>
+            <input type="text" name="industry"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Annual Revenue</label>
+            <select name="annual_revenue">
+              <option value="">Select range</option>
+              <option>Under $100K</option>
+              <option>$100K - $500K</option>
+              <option>$500K - $1M</option>
+              <option>$1M - $5M</option>
+              <option>$5M+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Years in Business</label>
+            <select name="years_in_business">
+              <option value="">Select</option>
+              <option>Less than 1 year</option>
+              <option>1 - 3 years</option>
+              <option>3 - 5 years</option>
+              <option>5 - 10 years</option>
+              <option>10+ years</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Primary Service Interest</label>
+            <select name="service_interest">
+              <option value="">Select</option>
+              <option>Financial Leadership Advisory</option>
+              <option>Cash Flow and Revenue Planning</option>
+              <option>Financial Statements and Reporting</option>
+              <option>Profitability and Cost Strategy</option>
+              <option>Capital Access Preparation</option>
+              <option>Growth and Market Strategy</option>
+              <option>Not Sure Yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Format</label>
+            <select name="preferred_format">
+              <option value="">Select</option>
+              <option>Virtual (Video Call)</option>
+              <option>Phone</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="grid-template-columns:1fr;">
+          <div class="form-group">
+            <label>What is your primary financial challenge right now?</label>
+            <textarea name="primary_challenge" placeholder="Describe what you are working through..."></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit">Request a Consultation</button>
+          <p class="form-note">We respond within 48 hours. All inquiries are confidential.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-brand">Ital Financial Solutions</p>
+  <p class="footer-tag">Strategy. Clarity. Results.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>Schedule a Consultation</h2>
+        <p>Ital Financial Solutions</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <form action="https://formspree.io/f/maqgkeyk" method="POST" id="modalForm">
+        <p class="modal-section-label">Contact Information</p>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" required/>
+          </div>
+          <div class="modal-form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" required/>
+          </div>
+        </div>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required/>
+          </div>
+          <div class="modal-form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone"/>
+          </div>
+        </div>
+        <p class="modal-section-label">Business Profile</p>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label>Business Name</label>
+            <input type="text" name="business_name" required/>
+          </div>
+          <div class="modal-form-group">
+            <label>Industry</label>
+            <input type="text" name="industry"/>
+          </div>
+        </div>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label>Annual Revenue</label>
+            <select name="annual_revenue">
+              <option value="">Select range</option>
+              <option>Under $100K</option>
+              <option>$100K - $500K</option>
+              <option>$500K - $1M</option>
+              <option>$1M - $5M</option>
+              <option>$5M+</option>
+            </select>
+          </div>
+          <div class="modal-form-group">
+            <label>Years in Business</label>
+            <select name="years_in_business">
+              <option value="">Select</option>
+              <option>Less than 1 year</option>
+              <option>1 - 3 years</option>
+              <option>3 - 5 years</option>
+              <option>5 - 10 years</option>
+              <option>10+ years</option>
+            </select>
+          </div>
+        </div>
+        <p class="modal-section-label">Advisory Needs</p>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label>Primary Service Interest</label>
+            <select name="service_interest">
+              <option value="">Select</option>
+              <option>Financial Leadership Advisory</option>
+              <option>Cash Flow and Revenue Planning</option>
+              <option>Financial Statements and Reporting</option>
+              <option>Profitability and Cost Strategy</option>
+              <option>Capital Access Preparation</option>
+              <option>Growth and Market Strategy</option>
+              <option>Not Sure Yet</option>
+            </select>
+          </div>
+          <div class="modal-form-group">
+            <label>Preferred Format</label>
+            <select name="preferred_format">
+              <option value="">Select</option>
+              <option>Virtual (Video Call)</option>
+              <option>Phone</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-form-row single">
+          <div class="modal-form-group">
+            <label>What is your primary financial challenge right now?</label>
+            <textarea name="primary_challenge" placeholder="Describe what you are working through..."></textarea>
+          </div>
+        </div>
+        <div class="modal-submit">
+          <button type="submit">Request a Consultation</button>
+          <p class="modal-note">We respond within 48 hours. All inquiries are confidential.</p>
+        </div>
+      </form>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <p class="modal-success-title">Thank You for Reaching Out.</p>
+      <p class="modal-success-body">Your request has been received. We look forward to connecting with you within 48 hours.</p>
+      <button class="modal-success-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // CAROUSEL
+  let current = 0;
+  const total = 7;
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  let autoTimer;
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(n) {
+    current = (n + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    resetTimer();
+  }
+
+  function nextSlide() { goTo(current + 1); }
+  function prevSlide() { goTo(current - 1); }
+
+  function resetTimer() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(nextSlide, 10000);
+  }
+
+  resetTimer();
+
+  // MODAL
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    document.getElementById('modalSuccess').classList.remove('active');
+    document.getElementById('modalBody').style.display = 'block';
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // FORMSPREE MODAL
+  document.getElementById('modalForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const data = new FormData(form);
+    fetch('https://formspree.io/f/maqgkeyk', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(res => {
+      if (res.ok) {
+        document.getElementById('modalBody').style.display = 'none';
+        document.getElementById('modalSuccess').classList.add('active');
+      }
+    }).catch(() => {});
+  });
+</script>
+</body>
+</html>
